@@ -7,8 +7,18 @@ abstract class BankAccount {
     BankAccount(this._accNumber, this._accHolderName, this._balance);
 
     // Abstract methods for withdraw() and deposit()
-    void withdraw(double amt){}
-    void deposit(double amt){}
+        void withdraw(double amt){}
+        void deposit(double amt){}
+
+    // Transaction history tracking for each account
+    List<String> _transactions =[];
+     void addTransaction(String details){
+        _transactions.add(details);
+     }
+     void showTransaction(){
+        print("Transaction History:");
+        print("$_transactions");
+     }
 
     //A method to display account information
     void displayInfo(){
@@ -36,6 +46,35 @@ abstract class InterestBearing {
   void calculateInterest();
 }
 
+//A StudentAccount class with no fees and a maximum balance of $5,000
+class StudentAccount extends BankAccount{
+    double _maxBalance = 5000;
+
+  StudentAccount(super.accNumber, super.accHolderName, super.balance);
+
+    @override
+    void deposit(double amt){
+        if(_balance + amt > _maxBalance){
+            print("Cannot deposit amount reached max limit");
+        }else{
+            _balance+=amt;
+            addTransaction("Deposited ${amt}");
+            print("Deposited : ${amt}");
+        }
+    }
+    @override
+    void  withdraw(double amt){
+        if(amt>_balance){
+            
+    addTransaction("Withdrew ${amt}");
+                print("Not enough balance");
+            }else{
+                _balance-=amt;
+                print("Withdrawn : ${amt}");
+            }
+        }
+    }
+
 //Saving Account:
 class savingAccount extends BankAccount implements InterestBearing{
     double _minBalance = 500;
@@ -48,6 +87,7 @@ class savingAccount extends BankAccount implements InterestBearing{
     void deposit(double amt){
         if(amt>0){
             _balance+=amt;
+            addTransaction("Deposited ${amt}");
             print("After deposited balance : ${_balance}, Deposited Amount : ${amt}");
         }
     }
@@ -55,6 +95,7 @@ class savingAccount extends BankAccount implements InterestBearing{
     @override
     void withdraw(double amt){
         if(_withdrawlCount>=_withdrawlLimit){
+            addTransaction("Withdrew ${amt}");
             print("User withdrawl limit reached(3)");
             return;
         }
@@ -85,6 +126,7 @@ class checkingAccount extends BankAccount{
     void deposit(double amt){
         if(amt>0){
             _balance+=amt;
+            addTransaction("Deposited ${amt}");
             print("After deposited balance : ${_balance}, Deposited Amount : ${amt}");
         }
     }
@@ -93,6 +135,7 @@ class checkingAccount extends BankAccount{
     void withdraw(double amt){
         if(_balance<0){
             _balance-=fine;
+            addTransaction("Withdrew ${amt}");
             print("Since user balance has gone into negative ${_balance}, User has to pay overdraft fee : ${fine}");
         }
     }
@@ -108,6 +151,7 @@ class premiumAccount extends BankAccount implements InterestBearing{
     void deposit(double amt){
         if(amt>0){
             _balance+=amt;
+            addTransaction("Deposited ${amt}");
             print("After deposited balance : ${_balance}, Deposited Amount : ${amt}");
         }
     }
@@ -115,6 +159,7 @@ class premiumAccount extends BankAccount implements InterestBearing{
     @override
     void withdraw(double amt){
         if(_balance-amt<_minBalance){
+            addTransaction("Withdrew ${amt}");
             print("User current balance : ${_balance}, so user fall short of minimum balance ${_minBalance}");
             return;
         }
@@ -163,6 +208,21 @@ class Bank{
         }
     }
 
+    //A method to calculate and apply monthly interest to all interest-bearing accounts
+    void applyMonthlyInterest(){
+        for(var account in _accounts){
+            if(account is InterestBearing){
+            (account as InterestBearing).calculateInterest();
+            }
+        }
+        print("monthly interest to all interest-bearing accounts");
+    }
+    void showAllTransactions(){
+        print("Transaction History:");
+        for(var account in _accounts){
+            account.showTransaction();
+        }
+    }
     //Generate reports of all accounts
     void showAllAccounts() {
         for (var account in _accounts) {
@@ -189,6 +249,10 @@ void main() {
   acc2.withdraw(600);
   acc3.calculateInterest();
 
+  bank.applyMonthlyInterest();
+
   bank.transfer(230376, 230366, 250);
   bank.showAllAccounts();
+
+  bank.showAllTransactions();
 }
