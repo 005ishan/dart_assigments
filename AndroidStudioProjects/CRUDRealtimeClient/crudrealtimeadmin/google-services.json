@@ -1,0 +1,87 @@
+{
+  "project_info": {
+    "project_number": "599997318582",
+    "firebase_url": "https://to-do-android-7382a-default-rtdb.firebaseio.com",
+    "project_id": "to-do-android-7382a",
+    "storage_bucket": "to-do-android-7382a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599997318582:android:fd777c736887d89bb32d17",
+        "android_client_info": {
+          "package_name": "com.example.crudrealtimeadmin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrUdWTAoMReHmfISLraSXVHAdEG087nmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599997318582:android:12bfb4cd8d0a28e3b32d17",
+        "android_client_info": {
+          "package_name": "com.example.crudrealtimeclient"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrUdWTAoMReHmfISLraSXVHAdEG087nmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599997318582:android:80a55ebffb488281b32d17",
+        "android_client_info": {
+          "package_name": "com.example.to_doandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrUdWTAoMReHmfISLraSXVHAdEG087nmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599997318582:android:4aff7020b76b5834b32d17",
+        "android_client_info": {
+          "package_name": "com.example.todo_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrUdWTAoMReHmfISLraSXVHAdEG087nmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
